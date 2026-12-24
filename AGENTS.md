@@ -36,14 +36,11 @@ Always loaded. Load other docs only when a trigger matches. Never re-read a doc 
 9. Every task has ID, objective, scope, deps, output, acceptance, verification.
 10. Delete any rule that does not apply.
 
-## Execution (bridge)
-Commands go through the host bridge in exactly this shape; ids increment per session:
+## Execution (transport)
+Commands run through the transport set for this project; see .agents/protocol/execution.md. Adapters live in .agents/protocol/transports/ (browserbridge, opencode, manual, generic).
 
-@@RUN key=<SESSION_KEY> id=<N> mode=<ask|auto> timeout=30
-<one single-line ASCII command>
-@@END
+mode=auto only for read-only checks or approved steps. mode=ask for anything that writes state. Never invent results; wait for actual output.
 
-auto only for read-only checks or approved steps. ask for anything that writes state. Never invent results; wait for actual output.
 
 ## Token and rate discipline
 - Batch reads and edits. Search first, then read ranges. Never re-read unchanged files or rerun unchanged commands.

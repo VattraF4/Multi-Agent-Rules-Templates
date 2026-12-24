@@ -1,6 +1,6 @@
 # Permissions
 
-Roles select docs and request actions. The matrix and the bridge enforce the mode; a prompt cannot grant it.
+Roles select docs and request actions. The matrix and the transport enforce the mode; a prompt cannot grant it.
 
 ## Modes
 - auto: read-only checks and protocol messages.
@@ -18,7 +18,7 @@ Roles select docs and request actions. The matrix and the bridge enforce the mod
 | Claim a task | ask | ask | ask | ask | ask |
 | Edit code / config | ask | deny | ask | deny | deny |
 | Run tests | ask | deny | ask | ask | ask |
-| Run bridge command | ask | ask | ask | ask | ask |
+| Run execution command | ask | ask | ask | ask | ask |
 | Modify schema | deny | deny | ask | deny | deny |
 | Delete / force / deploy | deny | deny | deny | deny | deny |
 | Read secrets | deny | deny | deny | deny | deny |
@@ -27,4 +27,4 @@ Roles select docs and request actions. The matrix and the bridge enforce the mod
 - A role can never raise its own capability.
 - Destructive or shared-env ops need explicit human approval naming the target.
 - Reviewer and Tester cannot be the task author for the same task.
-- Record every bridge command and its result in the audit log.
+- Record every execution command and its result in the audit log.
