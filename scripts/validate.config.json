@@ -1,0 +1,5 @@
+{
+  "forbiddenPatterns": [],
+  "checkPlaceholders": false,
+  "maxLines": { "AGENTS.md": 70, "default": 80 }
+}
