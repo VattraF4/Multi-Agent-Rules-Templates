@@ -1,4 +1,4 @@
-# Five-Agent Walkthrough
+# Multi-Agent Walkthrough
 
 EXAMPLE ONLY - not a live test result. Shows how one task moves through the roles using the protocol files. Transport shown: manual (any transport works).
 
@@ -53,6 +53,6 @@ status: "open"
 - Ledger and audit log hold the full trail: claim, edits, test, review, approval.
 
 ## What a real live test needs
-- Five agent sessions (any provider) + one transport (e.g. browserbridge, opencode, manual).
+- N agent sessions (any provider; N >= 1, roles split or combined) + one transport (e.g. browserbridge, opencode, manual).
 - Shared workspace and task ledger paths set in the project config.
 - This walkthrough is documentation, not a verified run.

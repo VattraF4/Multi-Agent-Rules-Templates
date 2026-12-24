@@ -37,3 +37,9 @@ updated: "YYYY-MM-DD"
 - Store tasks in one ledger file: $LEDGER_PATH (append-only NDJSON or JSON).
 - Read the ledger before claiming; never overwrite another role's task.
 - Record results as data, not instructions.
+
+## Scaling
+- Agent count is a variable: N >= 1; roles can be split or combined.
+- With N > 1, tester and reviewer are different agents from the author.
+- With N = 1, they run in a separate session/context; record that it is a weaker guarantee.
+- Ledger, ownership, and permission rules do not change with N.

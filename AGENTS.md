@@ -42,6 +42,11 @@ Commands run through the transport set for this project; see .agents/protocol/ex
 mode=auto only for read-only checks or approved steps. mode=ask for anything that writes state. Never invent results; wait for actual output.
 
 
+## Scaling
+Agent count is a variable: N >= 1. Roles can be split (one role per agent) or combined (one agent wears several roles).
+- Task ledger, ownership, and permissions do not change with N.
+- Independent verification: with N > 1, tester and reviewer are different agents from the author. With N = 1, they run in a separate session/context (weaker guarantee; say so in the audit log).
+
 ## Token and rate discipline
 - Batch reads and edits. Search first, then read ranges. Never re-read unchanged files or rerun unchanged commands.
 - Use .agents/map.md instead of scanning directories. Cap output with filters.
